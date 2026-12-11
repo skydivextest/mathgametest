@@ -1,0 +1,167 @@
+/* MathGame · Liquid Glass layer
+   Additive theme overrides. Core game styles and logic remain untouched. */
+:root {
+  --lg-surface: rgba(18, 27, 39, .58);
+  --lg-surface-strong: rgba(15, 23, 35, .76);
+  --lg-edge: rgba(220, 245, 255, .15);
+  --lg-highlight: rgba(255, 255, 255, .22);
+  --lg-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+  --lg-blur: 22px;
+}
+#bgLayer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(0, 255, 166, .10), transparent 38%),
+    radial-gradient(ellipse at 88% 24%, rgba(124, 111, 255, .14), transparent 40%),
+    radial-gradient(ellipse at 55% 100%, rgba(35, 120, 190, .10), transparent 44%);
+}
+#bgLayer::before,
+#bgLayer::after {
+  content: "";
+  position: absolute;
+  width: min(68vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: .24;
+  transform: translate3d(0,0,0);
+  transition: transform .45s ease-out;
+}
+#bgLayer::before {
+  top: -28%;
+  left: -18%;
+  background: radial-gradient(circle, rgba(0,255,136,.28), transparent 68%);
+}
+#bgLayer::after {
+  right: -22%;
+  bottom: -34%;
+  background: radial-gradient(circle, rgba(124,111,255,.30), transparent 68%);
+}
+html.lg-pointer #bgLayer::before {
+  transform: translate3d(var(--lg-x, 0px), var(--lg-y, 0px), 0);
+}
+html.lg-pointer #bgLayer::after {
+  transform: translate3d(calc(var(--lg-x, 0px) * -.55), calc(var(--lg-y, 0px) * -.55), 0);
+}
+
+/* Main glass surfaces */
+.card,
+.desktop-widget,
+.player-strip,
+.profile-btn,
+.play-card,
+#profileCard,
+#authCard,
+#pinCard,
+#styleMarketCard,
+#challengeModal > .card,
+#fbModal > .card,
+#chestModal > .card,
+#clanChatModal > .card {
+  background-color: var(--lg-surface);
+  border-color: var(--lg-edge);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.card,
+.desktop-widget,
+.player-strip,
+.play-card {
+  position: relative;
+  isolation: isolate;
+}
+.card::before,
+.desktop-widget::before,
+.player-strip::before,
+.play-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), transparent 42%);
+  opacity: .8;
+  z-index: -1;
+}
+.header,
+.desktop-topbar,
+.search-page-header,
+.smarket-header {
+  background: rgba(10, 16, 25, .68);
+  border-color: var(--lg-edge);
+  box-shadow: 0 10px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.play-card {
+  border-color: rgba(220,245,255,.16);
+  backdrop-filter: blur(var(--lg-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(145%);
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.play-card-math {
+  background: linear-gradient(145deg, rgba(0,255,136,.16), rgba(12,28,38,.48));
+}
+.play-card-absurd {
+  background: linear-gradient(145deg, rgba(124,111,255,.18), rgba(20,20,42,.52));
+}
+.btn,
+.admin-btn,
+.auth-google-btn,
+.profile-save-btn,
+.pm-save-btn,
+.pin-key,
+.lb-tab,
+.theme-btn,
+input,
+textarea,
+select,
+.search-page-input {
+  border-color: rgba(220,245,255,.16);
+}
+.btn,
+.admin-btn,
+.auth-google-btn,
+.profile-save-btn,
+.pm-save-btn,
+.pin-key,
+.lb-tab,
+.theme-btn {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 18px rgba(0,0,0,.16);
+}
+input,
+textarea,
+select,
+.search-page-input {
+  background-color: rgba(7, 14, 24, .48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.modal,
+.modal-card,
+#profileModal,
+#authModal,
+#pinModal {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .desktop-widget:hover,
+  .play-card:hover {
+    border-color: rgba(220,245,255,.24);
+    box-shadow: 0 22px 56px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.13);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .desktop-widget, .player-strip, .profile-btn, .play-card,
+  .header, .desktop-topbar, .search-page-header, .smarket-header {
+    background-color: rgba(13, 20, 31, .94);
+  }
+}
+body.low-perf #bgLayer::before,
+body.low-perf #bgLayer::after { filter: none; opacity: .12; }
+@media (prefers-reduced-motion: reduce) {
+  #bgLayer::before, #bgLayer::after { transition: none !important; }
+}
