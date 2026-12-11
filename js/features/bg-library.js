@@ -200,7 +200,7 @@ function applyBgLibPhoto(url, fallback) {
       bgLayer.style.backgroundRepeat = 'no-repeat';
     }
     document.body.classList.add('has-bg-image');
-    if (bgLayer) bgLayer.style.background = 'rgba(4,6,14,0.55)';
+    /* Background stays on the fixed bgLayer; avoid body background-attachment: fixed. */
     /* card-bg CSS class üzerinden yönetiliyor */
 
     /* Arka planda gerçek fotoğrafı yükle */
