@@ -193,9 +193,11 @@ function renderBgLibrary() {
 function applyBgLibPhoto(url, fallback) {
   try {
     /* Önce fallback gradient göster */
-    if (fallback) {
-      document.body.style.backgroundImage    = fallback;
-      document.body.style.backgroundSize     = 'cover';
+    if (fallback && bgLayer) {
+      bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), ' + fallback;
+      bgLayer.style.backgroundSize = 'cover';
+      bgLayer.style.backgroundPosition = 'center center';
+      bgLayer.style.backgroundRepeat = 'no-repeat';
     }
     document.body.classList.add('has-bg-image');
     if (bgLayer) bgLayer.style.background = 'rgba(4,6,14,0.55)';
@@ -205,11 +207,12 @@ function applyBgLibPhoto(url, fallback) {
     const preloader = new Image();
     preloader.onload = () => {
       try {
-        document.body.style.backgroundImage    = 'url(' + url + ')';
-        document.body.style.backgroundSize     = 'cover';
-        document.body.style.backgroundPosition = 'center center';
-        document.body.style.backgroundRepeat   = 'no-repeat';
-        document.body.style.backgroundAttachment = 'fixed';
+        if (bgLayer) {
+          bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), url("' + url + '")';
+          bgLayer.style.backgroundSize = 'cover';
+          bgLayer.style.backgroundPosition = 'center center';
+          bgLayer.style.backgroundRepeat = 'no-repeat';
+        }
       } catch(e) {}
     };
     preloader.onerror = () => {
@@ -224,17 +227,15 @@ function applyBgLibPhoto(url, fallback) {
 function applyBgLibGradient(gradient) {
   try {
     /* Önce custom fotoğrafı temizle */
-    document.body.style.backgroundImage    = gradient;
-    document.body.style.backgroundSize     = 'cover';
-    document.body.style.backgroundPosition = 'center center';
-    document.body.style.backgroundRepeat   = 'no-repeat';
-    document.body.style.backgroundAttachment = 'fixed';
+    bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), ' + gradient;
+    bgLayer.style.backgroundSize = 'cover';
+    bgLayer.style.backgroundPosition = 'center center';
+    bgLayer.style.backgroundRepeat = 'no-repeat';
 
     /* card-bg CSS class üzerinden yönetiliyor */
     document.body.classList.add('has-bg-image');
 
-    /* bgLayer'ı şeffaf yap, gradient görünsün */
-    bgLayer.style.background = 'rgba(4,6,14,0.55)';
+    /* Fotoğraf ve karartma sabit bgLayer üzerinde çizilir. */
   } catch(e) { console.warn('applyBgLibGradient hata:', e); }
 }
 
