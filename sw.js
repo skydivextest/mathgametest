@@ -3,7 +3,7 @@
    scope: /mathgame/
    ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'mathgame-v4.0-scrollfix-1';
+const CACHE_NAME = 'mathgame-v4.0-bgfix-1';
 const OFFLINE_URLS = [
   '/mathgame/',
   '/mathgame/index.html',
@@ -18,7 +18,7 @@ const OFFLINE_URLS = [
   '/mathgame/css/modals-misc.css?v=4.0',
   '/mathgame/css/effects.css?v=4.0',
   '/mathgame/css/v4-additions.css?v=4.0',
-  '/mathgame/css/liquid-glass.css?v=4.0-lg3',
+  '/mathgame/css/liquid-glass.css?v=4.0-lg4',
   '/mathgame/js/liquid-glass.js?v=4.0-lg1',
   '/mathgame/js/analytics.js?v=4.0',
   '/mathgame/js/core/i18n.js?v=4.0',
@@ -36,7 +36,7 @@ const OFFLINE_URLS = [
   '/mathgame/js/features/stats-effects.js?v=4.0',
   '/mathgame/js/features/themes-levelup.js?v=4.0',
   '/mathgame/js/features/daily-tasks.js?v=4.0',
-  '/mathgame/js/features/bg-library.js?v=4.0',
+  '/mathgame/js/features/bg-library.js?v=4.0-bgfix1',
   '/mathgame/js/auth/auth-online.js?v=4.0',
   '/mathgame/js/admin/admin-panel.js?v=4.0',
   '/mathgame/js/admin/badges-scroll.js?v=4.0-scrollfix1',
