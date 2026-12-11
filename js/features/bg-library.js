@@ -196,7 +196,7 @@ function applyBgLibPhoto(url, fallback) {
     if (fallback && bgLayer) {
       bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), ' + fallback;
       bgLayer.style.backgroundSize = 'cover';
-      bgLayer.style.backgroundPosition = 'center center';
+      bgLayer.style.backgroundPosition = 'center top';
       bgLayer.style.backgroundRepeat = 'no-repeat';
     }
     document.body.classList.add('has-bg-image');
@@ -210,7 +210,7 @@ function applyBgLibPhoto(url, fallback) {
         if (bgLayer) {
           bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), url("' + url + '")';
           bgLayer.style.backgroundSize = 'cover';
-          bgLayer.style.backgroundPosition = 'center center';
+          bgLayer.style.backgroundPosition = 'center top';
           bgLayer.style.backgroundRepeat = 'no-repeat';
         }
       } catch(e) {}
@@ -229,7 +229,7 @@ function applyBgLibGradient(gradient) {
     /* Önce custom fotoğrafı temizle */
     bgLayer.style.backgroundImage = 'linear-gradient(rgba(4,6,14,0.55), rgba(4,6,14,0.55)), ' + gradient;
     bgLayer.style.backgroundSize = 'cover';
-    bgLayer.style.backgroundPosition = 'center center';
+    bgLayer.style.backgroundPosition = 'center top';
     bgLayer.style.backgroundRepeat = 'no-repeat';
 
     /* card-bg CSS class üzerinden yönetiliyor */
