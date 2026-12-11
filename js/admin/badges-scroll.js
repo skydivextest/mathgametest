@@ -63,11 +63,11 @@ function scrollToAchievements() {
 window.addEventListener('scroll', function() {
   var qa = document.getElementById('quickActions');
   if (!qa) { return; }
-  /* 150px aşağı inince göster */
-  if (window.scrollY > 150) {
-    qa.style.display = 'flex';
-  } else {
-    qa.style.display = 'none';
+  /* Yalnızca eşik aşıldığında DOM stilini değiştir; her scroll
+     olayında aynı display değerini tekrar yazma. */
+  var nextDisplay = window.scrollY > 150 ? 'flex' : 'none';
+  if (qa.style.display !== nextDisplay) {
+    qa.style.display = nextDisplay;
   }
 }, { passive: true });
 
