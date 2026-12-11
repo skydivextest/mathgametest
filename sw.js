@@ -3,7 +3,7 @@
    scope: /mathgame/
    ══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'mathgame-v4.0-modular';
+const CACHE_NAME = 'mathgame-v4.0-liquid-glass-1';
 const OFFLINE_URLS = [
   '/mathgame/',
   '/mathgame/index.html',
@@ -18,6 +18,8 @@ const OFFLINE_URLS = [
   '/mathgame/css/modals-misc.css?v=4.0',
   '/mathgame/css/effects.css?v=4.0',
   '/mathgame/css/v4-additions.css?v=4.0',
+  '/mathgame/css/liquid-glass.css?v=4.0-lg1',
+  '/mathgame/js/liquid-glass.js?v=4.0-lg1',
   '/mathgame/js/analytics.js?v=4.0',
   '/mathgame/js/core/i18n.js?v=4.0',
   '/mathgame/js/core/state.js?v=4.0',
