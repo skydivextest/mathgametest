@@ -26,7 +26,12 @@ document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 /* ── Overscroll / pull-to-refresh engeli ────────────── */
 /* Sadece scroll edilebilir eleman yoksa engelle — normal kaydırmayı KORU */
 document.addEventListener('touchmove', function(e) {
-  /* Dokunulan veya üst elementlerden biri scroll edilebiliyorsa izin ver */
+  /* Ana sayfa kaydırılabiliyorsa hemen çık: her parmak hareketinde
+     DOM ağacını dolaşıp getComputedStyle çağırmaya gerek yok. */
+  var pageScroller = document.scrollingElement;
+  if (pageScroller && pageScroller.scrollHeight > window.innerHeight) { return; }
+
+  /* Ana sayfa kaymıyorsa, iç içe kaydırılabilir panelleri kontrol et. */
   var el = e.target;
   while (el && el !== document.body) {
     var style = window.getComputedStyle(el);
@@ -35,9 +40,8 @@ document.addEventListener('touchmove', function(e) {
     if (isScrollable && el.scrollHeight > el.clientHeight) { return; }
     el = el.parentElement;
   }
-  /* Body'nin kendisi scroll edilebiliyorsa izin ver */
-  if (document.scrollingElement && document.scrollingElement.scrollHeight > window.innerHeight) { return; }
-  /* Gerçekten scroll edilecek yer yoksa engelle (pull-to-refresh) */
+
+  /* Gerçekten scroll edilecek yer yoksa engelle (pull-to-refresh). */
   if (e.touches.length === 1) { e.preventDefault(); }
 }, { passive: false });
 
