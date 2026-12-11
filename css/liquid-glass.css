@@ -10,7 +10,9 @@
 }
 #bgLayer {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -209,4 +211,10 @@ body.low-perf #bgLayer::after { filter: none; opacity: .12; }
     background-color: rgba(16,26,41,.88);
     border-color: rgba(205,235,255,.25);
   }
+}
+
+
+/* Keep the background anchored while mobile browser chrome changes viewport size. */
+#bgLayer {
+  background-position: center top;
 }
